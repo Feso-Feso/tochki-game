@@ -25,3 +25,9 @@ jobs:
           name: github-pages
       - id: deployment
         uses: actions/deploy-pages@v5
+      - id: deployment_retry_1
+        if: failure() && steps.deployment.conclusion == 'failure'
+        uses: actions/deploy-pages@v5
+      - id: deployment_retry_2
+        if: failure() && steps.deployment_retry_1.conclusion == 'failure'
+        uses: actions/deploy-pages@v5
