@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Точки — Midnight Nostalgia</title>
+<style>
+:root {
+  --bg:#090817; --panel:#15112b; --pink:#ff63c3;
+  --purple:#9865ff; --text:#f7eaff; --muted:#a69abf;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+  background:radial-gradient(ellipse at top,#29134b 0%,#090817 65%);
+}
+header { text-align:center;padding:28px 15px 12px }
+h1 {
+  margin:0;font-size:clamp(34px,8vw,56px);
+  color:#ff9bdc;text-shadow:0 0 25px #e54dbb;
+}
+.subtitle { color:var(--muted);margin-top:5px }
+main { max-width:620px;margin:auto;padding:16px }
+.panel {
+  background:#15112be8;border:1px solid #553b83;
+  border-radius:22px;padding:20px;margin-bottom:16px;
+  box-shadow:0 0 30px #4c1c6330;
+}
+button,input {
+  font:inherit;border-radius:14px;padding:13px;
+}
+button {
+  color:white;border:0;cursor:pointer;
+  background:linear-gradient(120deg,#ff4db8,#8b45ed);
+  box-shadow:0 0 18px #c34ce455;font-weight:650;
+}
+button.secondary {background:#292044;border:1px solid #674b99}
+button:active {transform:scale(.98)}
+input {
+  width:100%;background:#090817;color:white;
+  border:1px solid #62478a;margin:8px 0;
+}
+.actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status {text-align:center;color:#ffc2e9;font-weight:600;margin:10px}
+.score {display:flex;justify-content:space-between;color:#ffb5e5}
+#board {
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:0;margin:20px auto;max-width:440px;
+  aspect-ratio:1;
+}
+.cell {position:relative;min-width:0;min-height:0}
+.dot {
+  position:absolute;width:13px;height:13px;
+  background:#f0caff;border-radius:50%;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 10px #dca2ff;
+}
+.edge {
+  position:absolute;background:#47345d;z-index:1;
+  cursor:pointer;border-radius:5px;
+}
+.edge.h {height:7px;left:15%;right:15%;top:50%;transform:translateY(-50%)}
+.edge.v {width:7px;top:15%;bottom:15%;left:50%;transform:translateX(-50%)}
+.edge.on {background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.box {
+  position:absolute;inset:20%;border-radius:4px;
+  background:transparent;pointer-events:none;
+}
+.box.p1 {background:#ff63c355}
+.box.p2 {background:#9865ff66}
+.small {font-size:13px;color:var(--muted);text-align:center}
+.hidden {display:none}
+footer{text-align:center;color:#8b7baf;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>Точки ♡</h1>
+<div class="subtitle">MIDNIGHT NOSTALGIA · игра вдвоём</div>
+</header>
+<main>
+<section class="panel">
+<h2>🌙 Твоя ночная игровая комната</h2>
+<div class="actions">
+<button id="create">Создать комнату</button>
+<button class="secondary" id="join">Ввести код</button>
+</div>
+<input id="room" placeholder="Код комнаты (пока локальный)">
+<div class="small">Комнаты пока демонстрационные — онлайн-синхронизация подключается отдельно.</div>
+</section>
+<section class="panel">
+<div class="score">
+<span>💗 Игрок 1: <b id="s1">0</b></span>
+<span>💜 Игрок 2: <b id="s2">0</b></span>
+</div>
+<div class="status" id="status">Ход игрока 1</div>
+<div id="board"></div>
+<div class="actions">
+<button class="secondary" id="reset">Новая игра</button>
+<button id="music">♫ Музыка: выкл.</button>
+</div>
+<p class="small">Соединяй точки линиями. Замкнул квадрат — получи очко и дополнительный ход.</p>
+</section>
+</main>
+<footer>Made with ♡ under the midnight sky</footer>
+<script>
+const N=7;
+let edges=new Set(),boxes={},turn=1,score=[0,0],audio=null,musicOn=false;
+const board=document.getElementById('board');
+const key=(a,b)=>[a,b].sort().join('-');
+function init(){
+ board.innerHTML='';edges=new Set();boxes={};turn=1;score=[0,0];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const c=document.createElement('div');c.className='cell';
+  if(x<N-1){
+   const e=document.createElement('div');e.className='edge h';
+   e.onclick=()=>move(x,y,x+1,y);c.append(e);
+  }
+  if(y<N-1){
+   const e=document.createElement('div');e.className='edge v';
+   e.onclick=()=>move(x,y,x,y+1);c.append(e);
+  }
+  if(x<N-1&&y<N-1){
+   const b=document.createElement('div');b.className='box';
+   b.id='b'+x+'_'+y;c.append(b);
+  }
+  const d=document.createElement('div');d.className='dot';c.append(d);
+  board.append(c);
+ }
+ update();
+}
+function move(x1,y1,x2,y2){
+ const k=key(`${x1},${y1}`,`${x2},${y2}`);
+ if(edges.has(k))return;
+ edges.add(k);let got=0;
+ for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)
+ for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++){
+  if(x>=N-1||y>=N-1)continue;
+  const id=x+'_'+y;if(boxes[id])continue;
+  const sides=[key(`${x},${y}`,`${x+1},${y}`),
+   key(`${x},${y+1}`,`${x+1},${y+1}`),
+   key(`${x},${y}`,`${x},${y+1}`),
+   key(`${x+1},${y}`,`${x+1},${y+1}`)];
+  if(sides.every(s=>edges.has(s))){
+   boxes[id]=turn;score[turn-1]++;got++;
+   document.getElementById('b'+id).classList.add(turn===1?'p1':'p2');
+  }
+ }
+ if(!got)turn=3-turn;
+ update();
+}
+function update(){
+ document.querySelectorAll('.edge').forEach(e=>{
+  e.classList.remove('on');
+ });
+ // Rebuild visible line state
+ let i=0;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const c=board.children[i++];
+  c.querySelectorAll('.edge').forEach(e=>{
+   const k=e.classList.contains('h')?
+   key(`${x},${y}`,`${x+1},${y}`):
+   key(`${x},${y}`,`${x},${y+1}`);
+   if(edges.has(k))e.classList.add('on');
+  });
+ }
+ document.getElementById('s1').textContent=score[0];
+ document.getElementById('s2').textContent=score[1];
+ const total=(N-1)*(N-1);
+ document.getElementById('status').textContent=
+  Object.keys(boxes).length===total?
+  (score[0]===score[1]?'Ничья! 🌙':`Победил игрок ${score[0]>score[1]?1:2}! ✨`):
+  `Ход игрока ${turn}`;
+}
+document.getElementById('reset').onclick=init;
+document.getElementById('create').onclick=()=>{
+ const code=Math.random().toString(36).substring(2,6).toUpperCase();
+ document.getElementById('room').value=code;
+ alert('Демо-код комнаты: '+code+'\\nОн пока не доступен другому телефону.');
+};
+document.getElementById('join').onclick=()=>{
+ const code=document.getElementById('room').value.trim();
+ alert(code?'Демо: код '+code+'. Для подключения второго телефона требуется онлайн-бэкенд.':'Сначала введи код комнаты.');
+};
+document.getElementById('music').onclick=()=>{
+ if(!musicOn){
+  try{
+   audio=new (window.AudioContext||window.webkitAudioContext)();
+   const osc=audio.createOscillator(),gain=audio.createGain();
+   osc.type='sine';osc.frequency.value=174;
+   gain.gain.value=.025;osc.connect(gain);gain.connect(audio.destination);osc.start();
+   musicOn=true;document.getElementById('music').textContent='♫ Музыка: вкл.';
+  }catch(e){alert('Звук недоступен');}
+ }else{
+  if(audio)audio.close();audio=null;musicOn=false;
+  document.getElementById('music').textContent='♫ Музыка: выкл.';
+ }
+};
+init();
+</script>
+</body>
+</html>
