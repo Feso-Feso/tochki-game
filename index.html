@@ -86,3 +86,4 @@ function renderChat(){const box=document.getElementById("chatMessages");if(!box)
 document.getElementById("chatForm").addEventListener("submit",async e=>{e.preventDefault();const inp=document.getElementById("chatInput"),textMsg=inp.value.trim();if(!textMsg||!roomCode||!roomState){say("Сначала подключитесь к комнате");return}if(!seat){say("Чат доступен участникам комнаты");return}const msg={id:crypto.randomUUID(),seat,name:"Игрок "+seat,text:textMsg,time:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};const next=structuredClone(roomState);next.chat=[...(next.chat||[]),msg].slice(-100);roomState=next;renderChat();inp.value="";const {error}=await db.from("game_rooms").update({state:roomState}).eq("room_code",roomCode);if(error){say("Не отправилось: "+error.message);console.error(error)}});
 draw();say("Готово к подключению");
 </script></body></html>
+<!-- Fresh Pages deployment after artifact lookup failure -->
