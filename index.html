@@ -1,204 +1,51 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Точки — Midnight Nostalgia</title>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Точки ♡ Midnight Nostalgia</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --bg:#090817; --panel:#15112b; --pink:#ff63c3;
-  --purple:#9865ff; --text:#f7eaff; --muted:#a69abf;
-}
-* { box-sizing:border-box }
-body {
-  margin:0; min-height:100vh; color:var(--text);
-  font-family:system-ui,-apple-system,sans-serif;
-  background:radial-gradient(ellipse at top,#29134b 0%,#090817 65%);
-}
-header { text-align:center;padding:28px 15px 12px }
-h1 {
-  margin:0;font-size:clamp(34px,8vw,56px);
-  color:#ff9bdc;text-shadow:0 0 25px #e54dbb;
-}
-.subtitle { color:var(--muted);margin-top:5px }
-main { max-width:620px;margin:auto;padding:16px }
-.panel {
-  background:#15112be8;border:1px solid #553b83;
-  border-radius:22px;padding:20px;margin-bottom:16px;
-  box-shadow:0 0 30px #4c1c6330;
-}
-button,input {
-  font:inherit;border-radius:14px;padding:13px;
-}
-button {
-  color:white;border:0;cursor:pointer;
-  background:linear-gradient(120deg,#ff4db8,#8b45ed);
-  box-shadow:0 0 18px #c34ce455;font-weight:650;
-}
-button.secondary {background:#292044;border:1px solid #674b99}
-button:active {transform:scale(.98)}
-input {
-  width:100%;background:#090817;color:white;
-  border:1px solid #62478a;margin:8px 0;
-}
-.actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.status {text-align:center;color:#ffc2e9;font-weight:600;margin:10px}
-.score {display:flex;justify-content:space-between;color:#ffb5e5}
-#board {
-  display:grid;grid-template-columns:repeat(7,1fr);
-  gap:0;margin:20px auto;max-width:440px;
-  aspect-ratio:1;
-}
-.cell {position:relative;min-width:0;min-height:0}
-.dot {
-  position:absolute;width:13px;height:13px;
-  background:#f0caff;border-radius:50%;
-  left:50%;top:50%;transform:translate(-50%,-50%);
-  box-shadow:0 0 10px #dca2ff;
-}
-.edge {
-  position:absolute;background:#47345d;z-index:1;
-  cursor:pointer;border-radius:5px;
-}
-.edge.h {height:7px;left:15%;right:15%;top:50%;transform:translateY(-50%)}
-.edge.v {width:7px;top:15%;bottom:15%;left:50%;transform:translateX(-50%)}
-.edge.on {background:var(--pink);box-shadow:0 0 10px var(--pink)}
-.box {
-  position:absolute;inset:20%;border-radius:4px;
-  background:transparent;pointer-events:none;
-}
-.box.p1 {background:#ff63c355}
-.box.p2 {background:#9865ff66}
-.small {font-size:13px;color:var(--muted);text-align:center}
-.hidden {display:none}
-footer{text-align:center;color:#8b7baf;padding:20px}
-</style>
-</head>
-<body>
-<header>
-<h1>Точки ♡</h1>
-<div class="subtitle">MIDNIGHT NOSTALGIA · игра вдвоём</div>
-</header>
-<main>
-<section class="panel">
-<h2>🌙 Твоя ночная игровая комната</h2>
-<div class="actions">
-<button id="create">Создать комнату</button>
-<button class="secondary" id="join">Ввести код</button>
-</div>
-<input id="room" placeholder="Код комнаты (пока локальный)">
-<div class="small">Комнаты пока демонстрационные — онлайн-синхронизация подключается отдельно.</div>
-</section>
-<section class="panel">
-<div class="score">
-<span>💗 Игрок 1: <b id="s1">0</b></span>
-<span>💜 Игрок 2: <b id="s2">0</b></span>
-</div>
-<div class="status" id="status">Ход игрока 1</div>
-<div id="board"></div>
-<div class="actions">
-<button class="secondary" id="reset">Новая игра</button>
-<button id="music">♫ Музыка: выкл.</button>
-</div>
-<p class="small">Соединяй точки линиями. Замкнул квадрат — получи очко и дополнительный ход.</p>
-</section>
-</main>
-<footer>Made with ♡ under the midnight sky</footer>
+:root{--bg:#090817;--panel:#15112b;--pink:#ff63c3;--purple:#9865ff;--text:#f7eaff;--muted:#a69abf}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui;background:radial-gradient(ellipse at top,#29134b,#090817 65%)}header{text-align:center;padding:24px 12px 8px}h1{margin:0;font-size:clamp(34px,8vw,52px);color:#ff9bdc;text-shadow:0 0 25px #e54dbb}.subtitle{color:var(--muted)}main{max-width:620px;margin:auto;padding:14px}.panel{background:#15112be8;border:1px solid #553b83;border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:0 0 30px #4c1c6330}button,input{font:inherit;border-radius:13px;padding:12px}button{color:white;border:0;cursor:pointer;background:linear-gradient(120deg,#ff4db8,#8b45ed);font-weight:650}button.secondary{background:#292044;border:1px solid #674b99}input{width:100%;background:#090817;color:white;border:1px solid #62478a;margin:8px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{text-align:center;color:#ffc2e9;font-weight:600;margin:12px}.score{display:flex;justify-content:space-between;color:#ffb5e5;gap:8px;flex-wrap:wrap}#board{display:grid;grid-template-columns:repeat(7,1fr);margin:18px auto;max-width:440px;aspect-ratio:1}.cell{position:relative;min-width:0;min-height:0}.dot{position:absolute;width:11px;height:11px;background:#f0caff;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px #dca2ff;z-index:2}.edge{position:absolute;background:#47345d;z-index:1;border-radius:5px;cursor:pointer}.edge.h{height:7px;left:12%;right:12%;top:50%;transform:translateY(-50%)}.edge.v{width:7px;top:12%;bottom:12%;left:50%;transform:translateX(-50%)}.edge.on{background:var(--pink);box-shadow:0 0 10px var(--pink)}.box{position:absolute;inset:20%;border-radius:4px;pointer-events:none}.box.p1{background:#ff63c355}.box.p2{background:#9865ff66}.small{font-size:12px;color:var(--muted);text-align:center}.hide{display:none}footer{text-align:center;color:#8b7baf;padding:20px}
+</style></head><body><header><h1>Точки ♡</h1><div class="subtitle">MIDNIGHT NOSTALGIA · игра онлайн вдвоём</div></header><main>
+<section class="panel"><h2>🌙 Игровая комната</h2><div class="actions"><button id="create">Создать комнату</button><button class="secondary" id="join">Войти по коду</button></div><input id="room" placeholder="Код комнаты"><div class="status" id="net">Подключаемся…</div><div class="small">Создай комнату и отправь код другу в другой стране. Оба телефона должны иметь интернет.</div></section>
+<section class="panel"><div class="score"><span>💗 Игрок 1: <b id="s1">0</b></span><span>💜 Игрок 2: <b id="s2">0</b></span><span id="seat">Вы: —</span></div><div class="status" id="status">Создайте или подключитесь к комнате</div><div id="board"></div><div class="actions"><button class="secondary" id="reset">Новая партия</button><button id="copy">Скопировать код</button></div><p class="small">Соединяй соседние точки. Замкнул квадрат — получи очко и дополнительный ход.</p></section></main><footer>Made with ♡ under the midnight sky</footer>
 <script>
-const N=7;
-let edges=new Set(),boxes={},turn=1,score=[0,0],audio=null,musicOn=false;
-const board=document.getElementById('board');
-const key=(a,b)=>[a,b].sort().join('-');
-function init(){
- board.innerHTML='';edges=new Set();boxes={};turn=1;score=[0,0];
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  const c=document.createElement('div');c.className='cell';
-  if(x<N-1){
-   const e=document.createElement('div');e.className='edge h';
-   e.onclick=()=>move(x,y,x+1,y);c.append(e);
-  }
-  if(y<N-1){
-   const e=document.createElement('div');e.className='edge v';
-   e.onclick=()=>move(x,y,x,y+1);c.append(e);
-  }
-  if(x<N-1&&y<N-1){
-   const b=document.createElement('div');b.className='box';
-   b.id='b'+x+'_'+y;c.append(b);
-  }
-  const d=document.createElement('div');d.className='dot';c.append(d);
-  board.append(c);
- }
- update();
+const SUPABASE_URL="https://veqcopxmjyzvuryuyoie.supabase.co", SUPABASE_KEY="sb_publishable_vsnaBWMdv5MHFp1NXETocQ_FiLSrQhN";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY), N=7;
+let roomCode="",seat=0,roomState=null,channel=null,playerId=localStorage.getItem("dots_player")||crypto.randomUUID();
+localStorage.setItem("dots_player",playerId);
+const board=document.getElementById("board"),status=document.getElementById("status"),net=document.getElementById("net");
+const key=(a,b)=>[a,b].sort().join("|");
+function fresh(){return {edges:[],boxes:{},turn:1,scores:[0,0],p1:playerId,p2:null,version:Date.now()}}
+function say(s){net.textContent=s}
+function code(){return Math.random().toString(36).slice(2,6).toUpperCase()}
+function draw(){
+ board.innerHTML="";
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let c=document.createElement("div");c.className="cell";
+ if(x<N-1){let e=document.createElement("div");e.className="edge h";e.onclick=()=>play(x,y,x+1,y);c.append(e)}
+ if(y<N-1){let e=document.createElement("div");e.className="edge v";e.onclick=()=>play(x,y,x,y+1);c.append(e)}
+ if(x<N-1&&y<N-1){let b=document.createElement("div");b.className="box";b.id="b"+x+"_"+y;c.append(b)}
+ let d=document.createElement("div");d.className="dot";c.append(d);board.append(c)}
+ paint()}
+function paint(){if(!roomState)return;let E=new Set(roomState.edges||[]),B=roomState.boxes||{};let i=0;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let c=board.children[i++];c.querySelectorAll(".edge").forEach(e=>{let k=e.classList.contains("h")?key(x+","+y,(x+1)+","+y):key(x+","+y,x+","+(y+1));if(E.has(k))e.classList.add("on")});}
+ Object.entries(B).forEach(([id,p])=>{let b=document.getElementById("b"+id);if(b)b.classList.add(p===1?"p1":"p2")});
+ document.getElementById("s1").textContent=roomState.scores[0];document.getElementById("s2").textContent=roomState.scores[1];document.getElementById("seat").textContent="Вы: "+(seat||"наблюдатель");
+ let done=Object.keys(B).length===36;status.textContent=done?(roomState.scores[0]===roomState.scores[1]?"Ничья! 🌙":"Победил игрок "+(roomState.scores[0]>roomState.scores[1]?1:2)+" ✨"):"Ход игрока "+roomState.turn+(seat&&seat===roomState.turn?" · ваш ход":" · ждём соперника");
 }
-function move(x1,y1,x2,y2){
- const k=key(`${x1},${y1}`,`${x2},${y2}`);
- if(edges.has(k))return;
- edges.add(k);let got=0;
- for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)
- for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++){
-  if(x>=N-1||y>=N-1)continue;
-  const id=x+'_'+y;if(boxes[id])continue;
-  const sides=[key(`${x},${y}`,`${x+1},${y}`),
-   key(`${x},${y+1}`,`${x+1},${y+1}`),
-   key(`${x},${y}`,`${x},${y+1}`),
-   key(`${x+1},${y}`,`${x+1},${y+1}`)];
-  if(sides.every(s=>edges.has(s))){
-   boxes[id]=turn;score[turn-1]++;got++;
-   document.getElementById('b'+id).classList.add(turn===1?'p1':'p2');
-  }
- }
- if(!got)turn=3-turn;
- update();
-}
-function update(){
- document.querySelectorAll('.edge').forEach(e=>{
-  e.classList.remove('on');
- });
- // Rebuild visible line state
- let i=0;
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  const c=board.children[i++];
-  c.querySelectorAll('.edge').forEach(e=>{
-   const k=e.classList.contains('h')?
-   key(`${x},${y}`,`${x+1},${y}`):
-   key(`${x},${y}`,`${x},${y+1}`);
-   if(edges.has(k))e.classList.add('on');
-  });
- }
- document.getElementById('s1').textContent=score[0];
- document.getElementById('s2').textContent=score[1];
- const total=(N-1)*(N-1);
- document.getElementById('status').textContent=
-  Object.keys(boxes).length===total?
-  (score[0]===score[1]?'Ничья! 🌙':`Победил игрок ${score[0]>score[1]?1:2}! ✨`):
-  `Ход игрока ${turn}`;
-}
-document.getElementById('reset').onclick=init;
-document.getElementById('create').onclick=()=>{
- const code=Math.random().toString(36).substring(2,6).toUpperCase();
- document.getElementById('room').value=code;
- alert('Демо-код комнаты: '+code+'\\nОн пока не доступен другому телефону.');
-};
-document.getElementById('join').onclick=()=>{
- const code=document.getElementById('room').value.trim();
- alert(code?'Демо: код '+code+'. Для подключения второго телефона требуется онлайн-бэкенд.':'Сначала введи код комнаты.');
-};
-document.getElementById('music').onclick=()=>{
- if(!musicOn){
-  try{
-   audio=new (window.AudioContext||window.webkitAudioContext)();
-   const osc=audio.createOscillator(),gain=audio.createGain();
-   osc.type='sine';osc.frequency.value=174;
-   gain.gain.value=.025;osc.connect(gain);gain.connect(audio.destination);osc.start();
-   musicOn=true;document.getElementById('music').textContent='♫ Музыка: вкл.';
-  }catch(e){alert('Звук недоступен');}
- }else{
-  if(audio)audio.close();audio=null;musicOn=false;
-  document.getElementById('music').textContent='♫ Музыка: выкл.';
- }
-};
-init();
-</script>
-</body>
-</html>
+async function save(){roomState.version=Date.now();const {error}=await db.from("game_rooms").update({state:roomState}).eq("room_code",roomCode);if(error)say("Ошибка сохранения: "+error.message)}
+async function play(x1,y1,x2,y2){if(!roomCode||!roomState||seat!==roomState.turn||!seat)return;let k=key(x1+","+y1,x2+","+y2);if(roomState.edges.includes(k))return;
+ let s=structuredClone(roomState);s.edges.push(k);let got=0;
+ for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++){if(x>=N-1||y>=N-1)continue;let id=x+"_"+y;if(s.boxes[id])continue;let sides=[key(x+","+y,(x+1)+","+y),key(x+","+(y+1),(x+1)+","+(y+1)),key(x+","+y,x+","+(y+1)),key((x+1)+","+y,(x+1)+","+(y+1))];if(sides.every(q=>s.edges.includes(q))){s.boxes[id]=seat;s.scores[seat-1]++;got++}}
+ if(!got)s.turn=3-s.turn;roomState=s;paint();await save()}
+async function connect(codeIn,creating){roomCode=codeIn.toUpperCase();document.getElementById("room").value=roomCode;say("Подключаем комнату "+roomCode+"…");
+ let {data,error}=await db.from("game_rooms").select("room_code,state").eq("room_code",roomCode).maybeSingle();
+ if(error){say("База ответила: "+error.message);return}
+ if(!data&&creating){let st=fresh();let ins=await db.from("game_rooms").insert({room_code:roomCode,state:st}).select().single();if(ins.error){say("Не удалось создать: "+ins.error.message);return}data=ins.data;seat=1}
+ else if(!data){say("Комната не найдена. Проверь код.");return}
+ if(data){roomState=data.state;if(roomState.p1===playerId)seat=1;else if(roomState.p2===playerId)seat=2;else if(!roomState.p2){roomState.p2=playerId;seat=2;let u=await db.from("game_rooms").update({state:roomState}).eq("room_code",roomCode);if(u.error){say(u.error.message);return}}else seat=0}
+ if(channel)await db.removeChannel(channel);channel=db.channel("room-"+roomCode).on("postgres_changes",{event:"UPDATE",schema:"public",table:"game_rooms",filter:"room_code=eq."+roomCode},payload=>{if(payload.new?.state){roomState=payload.new.state;paint()}}).subscribe();
+ draw();paint();say("Онлайн · код "+roomCode+" · "+(seat?"место игрока "+seat:"комната заполнена"));localStorage.setItem("dots_room",roomCode)}
+document.getElementById("create").onclick=()=>connect(code(),true);
+document.getElementById("join").onclick=()=>{let c=document.getElementById("room").value.trim();if(c)connect(c,false);else say("Введите код комнаты")};
+document.getElementById("reset").onclick=async()=>{if(!roomCode||seat!==1){say("Новую игру может начать создатель комнаты (игрок 1)");return}roomState=fresh();roomState.p2=playerId===roomState.p1?roomState.p2:null;seat=1;await save();draw()};
+document.getElementById("copy").onclick=async()=>{if(!roomCode)return say("Сначала создайте комнату");try{await navigator.clipboard.writeText(roomCode);say("Код скопирован: "+roomCode)}catch(e){say("Ваш код: "+roomCode)}};
+draw();say("Готово к подключению");
+</script></body></html>
