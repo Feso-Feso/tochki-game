@@ -13,8 +13,34 @@
  mask-image:linear-gradient(180deg,transparent,#000 22%);opacity:.95;filter:drop-shadow(0 0 4px #ffbd55)}
 .city:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 72%,#ffc56b99 0 2px,transparent 5px),radial-gradient(ellipse at 40% 62%,#ffe1a0aa 0 2px,transparent 6px),radial-gradient(ellipse at 70% 75%,#ffc56bcc 0 2px,transparent 6px),radial-gradient(ellipse at 89% 61%,#ffe4a0aa 0 2px,transparent 7px);z-index:2}
 /* Warm apartment windows glowing across the night skyline */
-.city-lights{position:absolute;inset:7% 0 0;z-index:3;pointer-events:none;background-image:repeating-linear-gradient(90deg,transparent 0 5px,#ffd18a 6px 10px,transparent 11px 20px),repeating-linear-gradient(0deg,transparent 0 5px,#ffc36a 6px 10px,transparent 11px 19px);background-size:23px 21px,23px 21px;background-position:2px 3px,2px 3px;opacity:.72;mix-blend-mode:screen;filter:drop-shadow(0 0 3px #ffb84d)}
-.city-lights:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 14% 56%,#ffcf83aa 0 1px,transparent 7%),radial-gradient(ellipse at 31% 39%,#ffe2a5bb 0 2px,transparent 8%),radial-gradient(ellipse at 49% 64%,#ffc36bcc 0 2px,transparent 9%),radial-gradient(ellipse at 68% 32%,#ffe0a0bb 0 2px,transparent 8%),radial-gradient(ellipse at 86% 54%,#ffc875bb 0 2px,transparent 9%);filter:blur(2px);opacity:.9}
+.city-lights{position:absolute;inset:7% 0 0;z-index:3;pointer-events:none;background:
+radial-gradient(ellipse at 5% 72%,#ffe0a2 0 2px,transparent 3px),
+radial-gradient(ellipse at 11% 48%,#ffc875 0 2px,transparent 3px),
+radial-gradient(ellipse at 17% 61%,#ffe6b4 0 2px,transparent 3px),
+radial-gradient(ellipse at 23% 34%,#ffd18a 0 2px,transparent 3px),
+radial-gradient(ellipse at 29% 70%,#ffe0a2 0 2px,transparent 3px),
+radial-gradient(ellipse at 35% 51%,#ffc875 0 2px,transparent 3px),
+radial-gradient(ellipse at 41% 27%,#ffe6b4 0 2px,transparent 3px),
+radial-gradient(ellipse at 47% 63%,#ffd18a 0 2px,transparent 3px),
+radial-gradient(ellipse at 53% 43%,#ffe0a2 0 2px,transparent 3px),
+radial-gradient(ellipse at 59% 73%,#ffc875 0 2px,transparent 3px),
+radial-gradient(ellipse at 65% 31%,#ffe6b4 0 2px,transparent 3px),
+radial-gradient(ellipse at 71% 56%,#ffd18a 0 2px,transparent 3px),
+radial-gradient(ellipse at 77% 39%,#ffe0a2 0 2px,transparent 3px),
+radial-gradient(ellipse at 83% 68%,#ffc875 0 2px,transparent 3px),
+radial-gradient(ellipse at 89% 46%,#ffe6b4 0 2px,transparent 3px),
+radial-gradient(ellipse at 94% 60%,#ffd18a 0 2px,transparent 3px),
+radial-gradient(ellipse at 50% 16%,#ffe0a2 0 2px,transparent 3px);
+filter:drop-shadow(0 0 4px #ffbd62) drop-shadow(0 0 8px #ffad45);opacity:.95}
+.city-lights:after{content:"";position:absolute;inset:0;background:
+radial-gradient(ellipse at 5% 72%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 17% 61%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 29% 70%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 41% 27%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 53% 43%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 65% 31%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 77% 39%,#ffcb78aa 0 2px,transparent 12px),
+radial-gradient(ellipse at 89% 46%,#ffcb78aa 0 2px,transparent 12px);filter:blur(3px);opacity:.75}
 .rain{opacity:.55;background:repeating-linear-gradient(102deg,transparent 0 48px,#d8e9f522 49px 50px,transparent 51px 90px);animation:rainDrift 4.5s linear infinite}
 .drop{width:5px;height:40px;border-radius:70% 30% 65% 35%;background:linear-gradient(105deg,#ffffff08 0%,#d7efff88 28%,#ffffffdd 43%,#8bb3d477 58%,#ffffff12 100%);filter:drop-shadow(0 0 2px #c5e5ff66);box-shadow:inset 1px 0 1px #fff9;animation-name:realDrop;animation-timing-function:cubic-bezier(.35,.02,.65,.98)}
 .drop:before{content:"";position:absolute;left:1px;top:3px;width:2px;height:65%;border-radius:50%;background:linear-gradient(transparent,#fff9,transparent);filter:blur(.4px)}
