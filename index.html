@@ -451,7 +451,7 @@ async function play(x1,y1,x2,y2){if(!roomCode||!roomState||seat!==roomState.turn
  if(y1===y2){const x=Math.min(x1,x2),y=y1;candidates.add(x+"_"+(y-1));candidates.add(x+"_"+y)}
  else{const x=x1,y=Math.min(y1,y2);candidates.add((x-1)+"_"+y);candidates.add(x+"_"+y)}
  for(const id of candidates){const [x,y]=id.split("_").map(Number);if(x<0||y<0||x>=N-1||y>=N-1||s.boxes[id])continue;const sides=[key(x+","+y,(x+1)+","+y),key(x+","+(y+1),(x+1)+","+(y+1)),key(x+","+y,x+","+(y+1)),key((x+1)+","+y,(x+1)+","+(y+1))];if(sides.every(q=>s.edges.includes(q))){s.boxes[id]=seat;s.scores[seat-1]++;got++}}
- if(!got)s.turn=3-s.turn;const previous=roomState;roomState=s;lastTurnKey=roomState.turn+":"+roomState.edges.length;turnStartedAt=Date.now();remindedTurnKey="";paint();flashMove(k,seat);const ok=await save();if(!ok){roomState=previous;paint();say("Ход отменён локально: база не приняла обновление")}}
+ if(!got)s.turn=3-s.turn;const previous=roomState;roomState=s;lastTurnKey=roomState.turn+":"+roomState.edges.length;turnStartedAt=Date.now();remindedTurnKey="";paint();const ok=await save();if(!ok){roomState=previous;paint();say("Ход отменён локально: база не приняла обновление")}}
 async function connect(codeIn,creating){if(connectBusy)return;connectBusy=true;const led=document.getElementById("connectionLed");led.className="connection-led offline";led.title="Подключение…";roomCode=codeIn.toUpperCase();document.getElementById("room").value=roomCode;document.getElementById("roomCodeLabel").textContent="КОД: "+roomCode;say("Подключение…");try{
  let {data,error}=await db.from("game_rooms").select("code,state").eq("code",roomCode).maybeSingle();
  if(error){say("База ответила: "+error.message);return}
