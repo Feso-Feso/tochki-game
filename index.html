@@ -392,10 +392,10 @@ body{background-color:var(--app-color,#070809)}
 
 .carbon-title{padding:10px 24px!important;border:1px solid #8d795b66!important;border-radius:12px!important;background:linear-gradient(135deg,#1d1e20,#060708 52%,#161719)!important;box-shadow:0 10px 28px #000c,inset 0 1px #d5c4a018,0 0 16px #8d795b10!important;overflow:hidden!important;position:relative!important}.carbon-title:before{display:block!important;content:""!important;position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 6px),repeating-linear-gradient(45deg,#0007 0 2px,transparent 2px 6px);opacity:.55;pointer-events:none}.carbon-title>*{position:relative;z-index:1}.appearance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.appearance-grid{grid-template-columns:1fr 1fr}.appearance-grid label:first-child{grid-column:auto}}
 
-.footer-mark{display:flex;align-items:center;justify-content:center;gap:8px;margin:9px auto 0;color:#d4e8d9;letter-spacing:.04em;line-height:1}
-.footer-alien{width:25px;height:25px;display:block;filter:drop-shadow(0 0 5px #9dddb855)}
-.footer-mark-4b{position:relative;font-size:1.02rem;font-weight:800;letter-spacing:.08em;color:#d8dedb;text-shadow:0 0 8px #b6d5c255}
-.footer-mark-4b sup{position:absolute;font-size:.43em;line-height:1;top:-.12em;right:-.82em;font-weight:700;letter-spacing:0;color:#b8c5bd}
+.footer-mark{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px auto 0;color:#8e9499;letter-spacing:.08em;line-height:1}
+.footer-alien{width:30px;height:30px;display:block;color:currentColor}
+.footer-mark-4b{position:relative;font-size:.98rem;font-weight:400;letter-spacing:.08em;color:inherit;text-shadow:none}
+.footer-mark-4b sup{position:absolute;font-size:.48em;line-height:1;top:-.08em;right:-.78em;font-weight:400;letter-spacing:0;color:inherit}
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
@@ -410,12 +410,9 @@ body{background-color:var(--app-color,#070809)}
 <section class="panel" id="chatPanel"><h2>Чат комнаты</h2><div class="small">Сообщения видны обоим игрокам в этой комнате.</div><div class="chatbox" id="chatMessages" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="400" autocomplete="off" placeholder="Написать сопернику…"><button type="button" id="voiceRecord" class="voice-btn" title="Записать голосовое сообщение">●</button><button type="submit">Отправить</button></form><div class="small" id="voiceHint">Голосовые сообщения: нажмите ● для записи, ещё раз — чтобы отправить.</div></section></main><div id="appearanceModal" class="feature-modal" aria-modal="true" role="dialog" aria-label="Оформление игры"><div class="feature-card"><button class="feature-close" id="appearanceClose" type="button">×</button><section class="panel" id="appearancePanel"><h2>Оформление игры</h2><div class="appearance-grid"><label>Цвет основного приложения<select id="appColor"></select></label><label>Цвет поля<select id="gameBgColor"></select></label><label>Цвет линий<select id="myLineColor"></select></label></div><p class="small" id="appearanceHint">Выберите оформление и нажмите «Принять», чтобы применить изменения.</p><button type="button" id="appearanceApply" class="room-action appearance-apply">ПРИНЯТЬ</button></section></div></div><footer>Made with ♡ under the midnight sky
 <div class="footer-mark" aria-label="Инопланетянин 4B зарегистрированный знак">
 <svg class="footer-alien" viewBox="0 0 48 48" role="img" aria-label="Графичное лицо инопланетянина">
-<path d="M24 3C12.7 3 6 12.1 7.4 25.1 8.6 36.2 15.7 44 24 44s15.4-7.8 16.6-18.9C42 12.1 35.3 3 24 3Z" fill="#a8d7b6" stroke="#d6f5df" stroke-width="1.5"/>
-<path d="M11 20.5c3.7-5.3 8-7.8 13-7.8s9.3 2.5 13 7.8c-3.7-1.6-7.9-2.4-13-2.4s-9.3.8-13 2.4Z" fill="#d9f6e2" opacity=".8"/>
-<ellipse cx="16.8" cy="25" rx="5.1" ry="7" transform="rotate(18 16.8 25)" fill="#10191a"/>
-<ellipse cx="31.2" cy="25" rx="5.1" ry="7" transform="rotate(-18 31.2 25)" fill="#10191a"/>
-<path d="M20 35.2q4 2.8 8 0" fill="none" stroke="#416d58" stroke-width="1.7" stroke-linecap="round"/>
-<circle cx="15.3" cy="22.5" r="1.4" fill="#eaffef"/><circle cx="29.7" cy="22.5" r="1.4" fill="#eaffef"/>
+<path d="M24 3.5C11.8 3.5 5.2 13.2 7.3 26.1 9.1 36.8 17.2 44.5 24 44.5s14.9-7.7 16.7-18.4C42.8 13.2 36.2 3.5 24 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M12.1 20.2c2.8-4.1 7.1-5.6 11.9-5.6s9.1 1.5 11.9 5.6c-1.4 4.2-4.3 7.2-7.3 7.2-2.2 0-3.6-1.6-4.6-3.2-1 1.6-2.4 3.2-4.6 3.2-3 0-5.9-3-7.3-7.2Z" fill="currentColor"/>
+<path d="M22.2 34.8h3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
 </svg>
 <span class="footer-mark-4b">4B<sup>®</sup></span>
 </div></footer><canvas id="fireworks" aria-hidden="true"></canvas>
