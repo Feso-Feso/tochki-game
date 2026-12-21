@@ -392,10 +392,10 @@ body{background-color:var(--app-color,#070809)}
 
 .carbon-title{padding:10px 24px!important;border:1px solid #8d795b66!important;border-radius:12px!important;background:linear-gradient(135deg,#1d1e20,#060708 52%,#161719)!important;box-shadow:0 10px 28px #000c,inset 0 1px #d5c4a018,0 0 16px #8d795b10!important;overflow:hidden!important;position:relative!important}.carbon-title:before{display:block!important;content:""!important;position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 6px),repeating-linear-gradient(45deg,#0007 0 2px,transparent 2px 6px);opacity:.55;pointer-events:none}.carbon-title>*{position:relative;z-index:1}.appearance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.appearance-grid{grid-template-columns:1fr 1fr}.appearance-grid label:first-child{grid-column:auto}}
 
-.footer-mark{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px auto 0;color:#8e9499;letter-spacing:.08em;line-height:1}
-.footer-alien{width:30px;height:30px;display:block;color:currentColor}
-.footer-mark-4b{position:relative;font-size:.98rem;font-weight:400;letter-spacing:.08em;color:inherit;text-shadow:none}
-.footer-mark-4b sup{position:absolute;font-size:.48em;line-height:1;top:-.08em;right:-.78em;font-weight:400;letter-spacing:0;color:inherit}
+.footer-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:9px auto 0;color:#8e9499;letter-spacing:.08em;line-height:1}
+.footer-alien{width:48px;height:48px;display:block;color:currentColor}
+.footer-mark-4b{position:relative;font-size:1.28rem;font-weight:300;letter-spacing:.045em;color:inherit;text-shadow:none}
+.footer-mark-4b sup{position:absolute;font-size:.48em;line-height:1;top:-.03em;right:-.85em;font-weight:300;letter-spacing:0;color:inherit}
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
@@ -409,10 +409,11 @@ body{background-color:var(--app-color,#070809)}
 <section class="panel" id="gamePanel"><h2 class="game-heading">Игровое поле <span id="talkIndicator" class="talk-indicator" aria-hidden="true">!</span><button id="walkieTalkie" class="walkie-talkie" type="button" title="Зажмите для передачи голоса">R</button></h2><div class="score"><span class="player"><i class="swatch p1"></i> Игрок 1: <b id="s1">0</b></span><span class="player"><i class="swatch p2"></i> Игрок 2: <b id="s2">0</b></span><span id="seat">Вы: —</span></div><div class="status" id="status">Создайте или подключитесь к комнате</div><div id="chatToast" class="chat-toast" aria-live="polite"></div><div id="playerIntro" class="player-intro" aria-live="assertive"></div><div id="winner" role="status" aria-live="polite"></div><div id="board"></div><div class="actions"><button class="secondary" id="reset">Новая партия</button><button id="copyBoard" title="Скопировать четырёхзначный код комнаты">Скопировать код комнаты</button></div></section>
 <section class="panel" id="chatPanel"><h2>Чат комнаты</h2><div class="small">Сообщения видны обоим игрокам в этой комнате.</div><div class="chatbox" id="chatMessages" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="400" autocomplete="off" placeholder="Написать сопернику…"><button type="button" id="voiceRecord" class="voice-btn" title="Записать голосовое сообщение">●</button><button type="submit">Отправить</button></form><div class="small" id="voiceHint">Голосовые сообщения: нажмите ● для записи, ещё раз — чтобы отправить.</div></section></main><div id="appearanceModal" class="feature-modal" aria-modal="true" role="dialog" aria-label="Оформление игры"><div class="feature-card"><button class="feature-close" id="appearanceClose" type="button">×</button><section class="panel" id="appearancePanel"><h2>Оформление игры</h2><div class="appearance-grid"><label>Цвет основного приложения<select id="appColor"></select></label><label>Цвет поля<select id="gameBgColor"></select></label><label>Цвет линий<select id="myLineColor"></select></label></div><p class="small" id="appearanceHint">Выберите оформление и нажмите «Принять», чтобы применить изменения.</p><button type="button" id="appearanceApply" class="room-action appearance-apply">ПРИНЯТЬ</button></section></div></div><footer>Made with ♡ under the midnight sky
 <div class="footer-mark" aria-label="Инопланетянин 4B зарегистрированный знак">
-<svg class="footer-alien" viewBox="0 0 48 48" role="img" aria-label="Графичное лицо инопланетянина">
-<path d="M24 3.5C11.8 3.5 5.2 13.2 7.3 26.1 9.1 36.8 17.2 44.5 24 44.5s14.9-7.7 16.7-18.4C42.8 13.2 36.2 3.5 24 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M12.1 20.2c2.8-4.1 7.1-5.6 11.9-5.6s9.1 1.5 11.9 5.6c-1.4 4.2-4.3 7.2-7.3 7.2-2.2 0-3.6-1.6-4.6-3.2-1 1.6-2.4 3.2-4.6 3.2-3 0-5.9-3-7.3-7.2Z" fill="currentColor"/>
-<path d="M22.2 34.8h3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+<svg class="footer-alien" viewBox="0 0 100 100" role="img" aria-label="Лицо инопланетянина">
+<path d="M50 4C24 4 7 24 8 51c1 24 24 44 42 45 18-1 41-21 42-45C93 24 76 4 50 4Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 40c5-1 14 5 18 15 2 5 1 9-3 9-8 0-18-14-17-21 0-2 1-3 2-3Z" fill="currentColor"/>
+<path d="M78 40c-5-1-14 5-18 15-2 5-1 9 3 9 8 0 18-14 17-21 0-2-1-3-2-3Z" fill="currentColor"/>
+<path d="M46 78h8" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
 </svg>
 <span class="footer-mark-4b">4B<sup>®</sup></span>
 </div></footer><canvas id="fireworks" aria-hidden="true"></canvas>
