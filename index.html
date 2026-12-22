@@ -598,6 +598,26 @@ body{background-color:var(--app-color,#070809)}
 /* Smooth full-length intro; keep thousands of sparks lightweight. */
 .match-animation .spark-particle{animation:sparkDrift 14s cubic-bezier(.12,.58,.24,1) both!important;box-shadow:none!important;will-change:transform,opacity}
 .match-sequence.returning .match-animation .spark-particle{animation:sparkGather 3.2s cubic-bezier(.16,.68,.2,1) var(--spark-return-delay,0s) forwards!important;box-shadow:none!important}
+
+/* Match intro: one continuous expanding core, then a single coordinated burst. */
+.match-animation b{animation:coreBloom 14s linear both!important}
+@keyframes coreBloom{
+  0%,47%{opacity:0;transform:scale(.08);filter:brightness(.8)}
+  51%{opacity:1;transform:scale(1.05);filter:brightness(1.1)}
+  58%{opacity:1;transform:scale(2.4);filter:brightness(1.2)}
+  68%{opacity:1;transform:scale(7);filter:brightness(1.35)}
+  78%{opacity:1;transform:scale(20);filter:brightness(1.55)}
+  86%{opacity:1;transform:scale(40);filter:brightness(1.8)}
+  90%{opacity:.9;transform:scale(52);filter:brightness(2.6)}
+  100%{opacity:0;transform:scale(58);filter:brightness(3.2)}
+}
+.match-animation .spark-particle{animation:sparkDrift 14s linear both!important;box-shadow:0 0 3px 1px color-mix(in srgb,var(--spark-color,#fff0b8) 55%,transparent)!important}
+@keyframes sparkDrift{
+  0%,85.5%{opacity:0;transform:translate3d(0,0,0) scale(.08)}
+  88%{opacity:.98;transform:translate3d(calc(var(--spark-x)*.12),calc(var(--spark-y)*.12),0) scale(1.05)}
+  93%{opacity:.82;transform:translate3d(calc(var(--spark-x)*.52),calc(var(--spark-y)*.52),0) scale(.9)}
+  100%{opacity:0;transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.12)}
+}
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
@@ -719,7 +739,7 @@ function buildMatchSparkDust(){const host=matchSequence?.querySelector(".match-a
 function setMatchDotColors(){const c1=roomState?.lineColors?.[1]||myLineSelect?.value||"#48a8ff",c2=roomState?.lineColors?.[2]||(seat===2?(myLineSelect?.value||"#ffd34f"):"#ffd34f");const dots=matchSequence?.querySelectorAll(".match-animation i:not(.spark-particle)");if(dots?.length===2){dots[0].style.setProperty("--match-dot-color",c1);dots[1].style.setProperty("--match-dot-color",c2)}}
 function closeMatchSequence(){matchSequence?.classList.remove("active","returning");matchReadyBtn.hidden=true;matchReadyBtn.style.display="";matchReadyState=false;matchWasFound=false;clearTimeout(matchAnimationTimer);clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);matchSequenceText?.classList.remove("ready-visible")}
 function showReadyStage(){if(!matchWasFound)return;matchSequence?.classList.add("active");matchSequenceText?.classList.remove("ready-visible");matchReadyBtn.hidden=false;matchReadyBtn.removeAttribute("hidden");matchReadyBtn.style.display="block";matchReadyState=true}
-function matchFound(){if(matchWasFound)return;matchWasFound=true;stopSearching();matchmakingFlow=false;setMatchDotColors();const led=document.getElementById("headerConnectionLed");if(led){led.classList.add("found");setTimeout(()=>led.classList.remove("found"),2200)}clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);clearTimeout(matchAnimationTimer);matchReadyBtn.hidden=true;matchReadyState=false;const returnDelay=Math.max(0,14000-(Date.now()-matchIntroStartedAt));matchAnimationTimer=setTimeout(()=>{matchSequence?.classList.add("returning");matchAnimationTimer=setTimeout(()=>{matchSequence?.classList.remove("active","returning");matchReadyBtn.hidden=true;matchReadyBtn.style.display="";matchReadyState=false;matchWasFound=false;matchSequenceText?.classList.remove("ready-visible");document.getElementById("appearanceModal")?.classList.remove("open")},5600)},returnDelay);}
+function matchFound(){if(matchWasFound)return;matchWasFound=true;stopSearching();matchmakingFlow=false;setMatchDotColors();matchSequenceText.textContent="СОПЕРНИК НАЙДЕН";matchSequenceText.classList.add("ready-visible");const led=document.getElementById("headerConnectionLed");if(led){led.classList.add("found");setTimeout(()=>led.classList.remove("found"),2200)}clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);clearTimeout(matchAnimationTimer);matchReadyBtn.hidden=true;matchReadyState=false;const returnDelay=Math.max(0,14000-(Date.now()-matchIntroStartedAt));matchAnimationTimer=setTimeout(()=>{matchSequence?.classList.add("returning");matchAnimationTimer=setTimeout(()=>{matchSequence?.classList.remove("active","returning");matchReadyBtn.hidden=true;matchReadyBtn.style.display="";matchReadyState=false;matchWasFound=false;matchSequenceText?.classList.remove("ready-visible");document.getElementById("appearanceModal")?.classList.remove("open")},5600)},returnDelay);}
 async function beginPresenceSearch(){if(!searching)return;findMatchBtn.textContent="ОТМЕНИТЬ";matchmakingFlow=true;
  matchmakingChannel=db.channel("tochki-public-matchmaking",{config:{presence:{key:playerId}}});
  matchmakingChannel.on("broadcast",{event:"match-offer"},async({payload})=>{if(!searching||payload?.target!==playerId||matchBusy)return;matchBusy=true;const targetCode=payload.code;await connect(targetCode,false);if(seat===2&&roomState){await matchmakingChannel.send({type:"broadcast",event:"match-ready",payload:{code:targetCode}});matchFound()}else{matchBusy=false;matchmakingFlow=false;say("Не удалось присоединиться к найденной комнате")}});
