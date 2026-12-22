@@ -581,6 +581,8 @@ body{background-color:var(--app-color,#070809)}
 @keyframes readyFade{to{opacity:1}}
 .match-sequence.returning #matchReady{opacity:0}
 @media(prefers-reduced-motion:reduce){.match-animation i:not(.spark-particle),.match-animation b,.match-animation .spark-particle{animation-duration:1ms!important;animation-delay:0ms!important}}
+.match-animation span,.match-animation span:before,.match-animation span:after{display:none!important;animation:none!important;opacity:0!important}
+#matchReady{opacity:1;animation:none}
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
