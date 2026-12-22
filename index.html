@@ -707,6 +707,32 @@ body{background-color:var(--app-color,#070809)}
 .match-sequence.returning .match-animation i:nth-of-type(2){animation:starReturnTwo 5.8s cubic-bezier(.2,.7,.2,1) forwards!important}
 .match-sequence.exiting .match-animation i:nth-of-type(1){animation:dotExitLeft 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
 .match-sequence.exiting .match-animation i:nth-of-type(2){animation:dotExitRight 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
+
+/* Final consolidated overrides: keep all styles inside the document stylesheet. */
+/* The burst stays visible after expansion; each particle extinguishes independently. */
+.match-animation .spark-particle{animation:sparkDrift 14s cubic-bezier(.12,.58,.24,1) both!important;box-shadow:0 0 4px 1px var(--spark-color),0 0 13px 2px color-mix(in srgb,var(--spark-color) 45%,transparent)!important;will-change:transform,opacity}
+@keyframes sparkDrift{0%,84%{opacity:0;transform:translate3d(0,0,0) scale(.12)}89%{opacity:1;transform:translate3d(calc(var(--spark-x)*.38),calc(var(--spark-y)*.34),0) scale(1.2)}100%{opacity:.82;transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.72)}}
+.match-sequence.spark-fading .match-animation .spark-particle{animation:sparkExtinguish var(--spark-fade-duration,2.8s) ease-out var(--spark-fade-delay,0s) forwards!important}
+@keyframes sparkExtinguish{0%{opacity:.82;filter:brightness(1.25);transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.72)}55%{opacity:.5;filter:brightness(1.05)}100%{opacity:0;filter:brightness(.5);transform:translate3d(calc(var(--spark-x)*1.08),calc(var(--spark-y)*1.08),0) scale(.08)}}
+/* Square strokes and their dots share the same 5.8-second drawing path. */
+.match-sequence.returning .match-animation .spark-particle{animation:none!important;opacity:0!important}
+.match-sequence.returning .match-squares rect{animation:squareTrace 5.8s linear forwards!important;stroke-dasharray:264;stroke-dashoffset:264;opacity:0}
+.match-sequence.returning .match-animation i:nth-of-type(1){animation:dotTraceLeft 5.8s linear forwards!important}
+.match-sequence.returning .match-animation i:nth-of-type(2){animation:dotTraceRight 5.8s linear forwards!important}
+@keyframes dotTraceLeft{0%{opacity:0;transform:translate(0,0) scale(.08)}7%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}25%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 + var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}50%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 + var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}75%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}100%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}}
+@keyframes dotTraceRight{0%{opacity:0;transform:translate(0,0) scale(.08)}7%{opacity:1;transform:translate(calc(var(--square-distance,78px) - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}25%{opacity:1;transform:translate(calc(var(--square-distance,78px) + var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}50%{opacity:1;transform:translate(calc(var(--square-distance,78px) + var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}75%{opacity:1;transform:translate(calc(var(--square-distance,78px) - var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}100%{opacity:1;transform:translate(calc(var(--square-distance,78px) - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}}
+.match-sequence.exiting .match-animation i:nth-of-type(1){animation:dotExitLeft 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
+.match-sequence.exiting .match-animation i:nth-of-type(2){animation:dotExitRight 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
+@keyframes dotExitLeft{0%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}100%{opacity:0;transform:translate(calc(-100vw - 100px),calc(var(--square-size,66px)*-.5)) scale(.08)}}
+@keyframes dotExitRight{0%{opacity:1;transform:translate(calc(var(--square-distance,78px) - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}100%{opacity:0;transform:translate(calc(100vw + 100px),calc(var(--square-size,66px)*-.5)) scale(.08)}}
+/* Center mobile layout and separate the ready action from push-to-talk. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.game-heading{display:flex;align-items:center;gap:18px!important}
+.game-heading #talkIndicator{margin-left:auto}
+.game-heading #gameReady{margin-left:10px!important;margin-right:18px!important;flex:0 0 auto;white-space:nowrap}
+.game-heading #walkieTalkie{margin-left:4px!important;flex:0 0 auto}
+@media(max-width:520px){.game-heading{gap:14px!important}.game-heading #gameReady{margin-left:8px!important;margin-right:15px!important;padding-inline:11px}.game-heading #walkieTalkie{margin-left:4px!important}}
+
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
@@ -933,54 +959,3 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
 
 draw();say("Нет подключения");
 </script></body></html>
-<!-- Fresh Pages deployment after artifact lookup failure -->
-
-
-/* Event-driven finale: let every star fade on its own before reversing. */
-.match-animation .spark-particle{animation:sparkDrift 14s cubic-bezier(.12,.58,.24,1) both!important;box-shadow:0 0 4px 1px var(--spark-color),0 0 13px 2px color-mix(in srgb,var(--spark-color) 45%,transparent)!important}
-@keyframes sparkDrift{0%,85%{opacity:0;transform:translate3d(0,0,0) scale(.12)}90%{opacity:1;transform:translate3d(calc(var(--spark-x)*.35),calc(var(--spark-y)*.3),0) scale(1.15)}100%{opacity:.82;transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.72)}}
-.match-sequence.spark-fading .match-animation .spark-particle{animation:sparkExtinguish var(--spark-fade-duration,2.8s) ease-out var(--spark-fade-delay,0s) forwards!important}
-@keyframes sparkExtinguish{0%{opacity:.82;filter:brightness(1.25);transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.72)}55%{opacity:.5;filter:brightness(1.05)}100%{opacity:0;filter:brightness(.5);transform:translate3d(calc(var(--spark-x)*1.08),calc(var(--spark-y)*1.08),0) scale(.08)}}
-/* Each dot itself traces its own square; the neon stroke follows the same path. */
-.match-sequence.returning .match-animation .spark-particle{animation:none!important;opacity:0!important}
-.match-sequence.returning .match-squares rect{animation:squareTrace 5.8s linear forwards!important;stroke-dasharray:264;stroke-dashoffset:264;opacity:0}
-.match-sequence.returning .match-animation i:nth-of-type(1){animation:dotTraceLeft 5.8s linear forwards!important}
-.match-sequence.returning .match-animation i:nth-of-type(2){animation:dotTraceRight 5.8s linear forwards!important}
-@keyframes dotTraceLeft{
-0%{opacity:0;transform:translate(0,0) scale(.08)}
-7%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}
-25%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 + var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}
-50%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 + var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}
-75%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}
-100%{opacity:1;transform:translate(calc(var(--square-distance,78px)*-1 - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}
-}
-@keyframes dotTraceRight{
-0%{opacity:0;transform:translate(0,0) scale(.08)}
-7%{opacity:1;transform:translate(calc(var(--square-distance,78px) + var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}
-25%{opacity:1;transform:translate(calc(var(--square-distance,78px) - var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}
-50%{opacity:1;transform:translate(calc(var(--square-distance,78px) - var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}
-75%{opacity:1;transform:translate(calc(var(--square-distance,78px) + var(--square-size,66px)/2),calc(var(--square-size,66px)*.5)) scale(1)}
-100%{opacity:1;transform:translate(calc(var(--square-distance,78px) + var(--square-size,66px)/2),calc(var(--square-size,66px)*-.5)) scale(1)}
-}
-.match-sequence.exiting .match-animation i:nth-of-type(1){animation:dotExitLeft 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
-.match-sequence.exiting .match-animation i:nth-of-type(2){animation:dotExitRight 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
-
-.match-squares .square-two{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
-
-/* Mobile viewport centering and explicit player-ready gate. */
-html,body{width:100%;max-width:100%;overflow-x:hidden}
-header,main,footer{width:100%;max-width:1200px;margin-left:auto!important;margin-right:auto!important}
-main,#gamePanel,#chatPanel,#roomPanel{min-width:0;max-width:100%}
-@media(max-width:760px){body{padding-left:10px!important;padding-right:10px!important}header,main,footer{width:100%!important;max-width:100%!important;margin-inline:auto!important}#gamePanel,#chatPanel,#roomPanel{width:100%!important;margin-left:0!important;margin-right:0!important}#board{max-width:100%;width:min(100%,570px)!important}}
-.game-heading{display:flex;align-items:center;gap:10px}
-.game-heading #talkIndicator{margin-left:auto}
-.game-ready{min-height:38px;padding:5px 13px;font-size:.72rem;letter-spacing:.1em;border:1px solid #9edcff66;background:linear-gradient(180deg,#34444b,#172126);color:#c6eaff;box-shadow:0 0 12px #80cfff22}
-.game-ready.is-ready{background:linear-gradient(180deg,#38604d,#182b22);border-color:#8de0ad;color:#d7ffe5;box-shadow:0 0 14px #70dc9a44}
-#board.waiting-ready{pointer-events:none;filter:saturate(.55) brightness(.78)}
-
-
-/* Prevent readiness state from leaking across room changes and keep board input gated. */
-#board.waiting-ready{pointer-events:none;user-select:none}
-.game-ready{touch-action:manipulation;white-space:nowrap}
-
-.game-heading{column-gap:16px!important}.game-heading #gameReady{margin-left:10px!important;margin-right:12px!important;flex:0 0 auto}.game-heading #walkieTalkie{margin-left:4px!important;flex:0 0 auto}@media(max-width:520px){.game-heading{gap:12px!important}.game-heading #gameReady{margin-left:6px!important;margin-right:8px!important;padding-inline:11px}.game-heading #walkieTalkie{margin-left:3px!important}}
