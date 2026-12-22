@@ -655,6 +655,49 @@ body{background-color:var(--app-color,#070809)}
 .match-sequence.exiting .match-animation i:nth-child(2){animation:dotExitRight 1.25s cubic-bezier(.45,0,.9,.45) forwards!important}
 @keyframes dotExitLeft{0%{opacity:1;transform:translateX(-78px) scale(1)}100%{opacity:0;transform:translateX(calc(-100vw - 100px)) scale(.08)}}
 @keyframes dotExitRight{0%{opacity:1;transform:translateX(78px) scale(1)}100%{opacity:0;transform:translateX(calc(100vw + 100px)) scale(.08)}}
+
+/* Center the core and both returning dots on one shared axis. */
+.match-animation b{position:absolute!important;left:50%!important;top:50%!important;margin:0!important}
+.match-animation i:not(.spark-particle){position:absolute!important;left:50%!important;top:50%!important;margin:0!important}
+.match-animation i:first-child{animation-name:dotArrivalOne!important}
+.match-animation i:nth-child(2){animation-name:dotArrivalTwo!important}
+@keyframes dotArrivalOne{
+  0%{opacity:0;transform:translateX(calc(var(--meet-distance,78px)*-1.85)) scale(.08)}
+  5%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*-1.85)) scale(1)}
+  11%,17%,23%,29%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*-1.85)) scale(1.35)}
+  14%,20%,26%,32%{opacity:.82;transform:translateX(calc(var(--meet-distance,78px)*-1.85)) scale(.86)}
+  38%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*-1.25)) scale(1.05)}
+  44%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*-.42)) scale(1.18)}
+  48%{opacity:0;transform:translateX(0) scale(.18)}
+  100%{opacity:0;transform:translateX(0) scale(.08)}
+}
+@keyframes dotArrivalTwo{
+  0%,0.1%{opacity:0;transform:translateX(calc(var(--meet-distance,78px)*1.85)) scale(.08)}
+  5%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*1.85)) scale(1)}
+  11%,17%,23%,29%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*1.85)) scale(1.35)}
+  14%,20%,26%,32%{opacity:.82;transform:translateX(calc(var(--meet-distance,78px)*1.85)) scale(.86)}
+  38%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*1.25)) scale(1.05)}
+  44%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*.42)) scale(1.18)}
+  48%,100%{opacity:0;transform:translateX(0) scale(.08)}
+}
+@keyframes starReturnCore{
+  0%{opacity:0;transform:scale(var(--core-cover-scale,42));filter:brightness(2.6)}
+  16%{opacity:.9;transform:scale(calc(var(--core-cover-scale,42)*.72));filter:brightness(2)}
+  45%{opacity:1;transform:scale(8);filter:brightness(1.6)}
+  72%{opacity:1;transform:scale(2.1);filter:brightness(1.25)}
+  88%{opacity:.9;transform:scale(.75);filter:brightness(1)}
+  100%{opacity:0;transform:scale(.08)}
+}
+@keyframes starReturnOne{
+  0%,68%{opacity:0;transform:translateX(0) scale(.08)}
+  82%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*-.22)) scale(1.15)}
+  100%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*-1)) scale(1);filter:brightness(1.1)}
+}
+@keyframes starReturnTwo{
+  0%,68%{opacity:0;transform:translateX(0) scale(.08)}
+  82%{opacity:1;transform:translateX(calc(var(--meet-distance,78px)*.22)) scale(1.15)}
+  100%{opacity:1;transform:translateX(var(--meet-distance,78px)) scale(1);filter:brightness(1.1)}
+}
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
@@ -786,7 +829,7 @@ async function beginPresenceSearch(){if(!searching)return;findMatchBtn.textConte
  matchmakingChannel.on("presence",{event:"sync"},async()=>{if(!searching||matchBusy)return;const peers=Object.values(matchmakingChannel.presenceState()).flat().filter(p=>p.playerId&&p.playerId!==playerId&&p.waiting);if(!peers.length)return;const peer=peers.sort((a,b)=>a.playerId.localeCompare(b.playerId))[0];if(playerId.localeCompare(peer.playerId)<0){matchBusy=true;const room=code();await connect(room,true);if(seat===1&&roomState){await matchmakingChannel.send({type:"broadcast",event:"match-offer",payload:{target:peer.playerId,code:room}});say("Комната найдена · ждём подтверждения соперника")}else{matchBusy=false;matchmakingFlow=false;say("Не удалось создать комнату для поиска")}}});
  matchmakingChannel.subscribe(async status=>{if(status==="SUBSCRIBED"&&searching){await matchmakingChannel.track({playerId,waiting:true})}});
 }
-function startSearching(){if(searching){stopSearching();matchmakingFlow=false;closeMatchSequence();say("Поиск отменён");return}if(roomCode&&seat){say("Вы уже подключены к комнате");return}searching=true;matchBusy=false;matchWasFound=false;matchReadyState=false;matchmakingFlow=true;findMatchBtn.textContent="ОТМЕНИТЬ";matchSequence?.classList.remove("returning","exiting");matchSequence?.classList.add("active");matchReadyBtn.hidden=true;matchSequenceText.textContent="";matchSequenceText.classList.remove("ready-visible");buildMatchSparkDust();setMatchDotColors();const anim=matchSequence?.querySelector(".match-animation"),core=anim?.querySelector("b");if(anim){const cover=Math.hypot(innerWidth,innerHeight)/34*1.28;anim.style.setProperty("--core-cover-scale",String(cover));anim.querySelectorAll("i:not(.spark-particle),b").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});matchIntroDone=waitAnimationEnd(core,"coreBloom");anim.querySelectorAll(".spark-particle").forEach(el=>{el.style.animationPlayState="running"})}say("Подготовка к поиску соперника…");clearTimeout(matchAnimationTimer);clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);matchLabelTimer=setTimeout(()=>{if(searching&&!matchWasFound){matchSequenceText.textContent="Ищем соперника…";matchSequenceText.classList.add("ready-visible")}},22500);beginPresenceSearch()}
+function startSearching(){if(searching){stopSearching();matchmakingFlow=false;closeMatchSequence();say("Поиск отменён");return}if(roomCode&&seat){say("Вы уже подключены к комнате");return}searching=true;matchBusy=false;matchWasFound=false;matchReadyState=false;matchmakingFlow=true;findMatchBtn.textContent="ОТМЕНИТЬ";matchSequence?.classList.remove("returning","exiting");matchSequence?.classList.add("active");matchReadyBtn.hidden=true;matchSequenceText.textContent="";matchSequenceText.classList.remove("ready-visible");buildMatchSparkDust();setMatchDotColors();const anim=matchSequence?.querySelector(".match-animation"),core=anim?.querySelector("b");if(anim){const cover=Math.hypot(innerWidth,innerHeight)/34*1.28;anim.style.setProperty("--core-cover-scale",String(cover));const squareSvg=anim.querySelector(".match-squares"),rects=squareSvg?.querySelectorAll("rect");if(squareSvg&&rects?.length===2){const w=anim.clientWidth,h=anim.clientHeight,d=Math.min(95,Math.max(56,innerWidth*.12)),size=66;squareSvg.setAttribute("viewBox",`0 0 ${w} ${h}`);rects[0].setAttribute("x",String(w/2-d-size/2));rects[1].setAttribute("x",String(w/2+d-size/2));rects.forEach(el=>{el.setAttribute("y",String(h/2-size/2));el.setAttribute("width",String(size));el.setAttribute("height",String(size))})}anim.querySelectorAll("i:not(.spark-particle),b").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});matchIntroDone=waitAnimationEnd(core,"coreBloom");anim.querySelectorAll(".spark-particle").forEach(el=>{el.style.animationPlayState="running"})}say("Подготовка к поиску соперника…");clearTimeout(matchAnimationTimer);clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);matchLabelTimer=setTimeout(()=>{if(searching&&!matchWasFound){matchSequenceText.textContent="Ищем соперника…";matchSequenceText.classList.add("ready-visible")}},22500);beginPresenceSearch()}
 matchReadyBtn?.addEventListener("click",()=>{if(!matchWasFound||!matchReadyState)return;closeMatchSequence();matchSequence?.classList.remove("active","returning")});
 findMatchBtn?.addEventListener("click",startSearching);
 const roomField=document.getElementById("room");roomField.addEventListener("input",()=>{const v=roomField.value.replace(/[^a-z0-9]/gi,"").toUpperCase().slice(0,4);roomField.value=v;if(v.length===4&&v!==lastAutoCode&&!connectBusy){lastAutoCode=v;connect(v,false)}});
