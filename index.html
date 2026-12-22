@@ -496,6 +496,91 @@ body{background-color:var(--app-color,#070809)}
 .match-sequence.returning .match-animation i{box-shadow:inset -3px -4px 6px #0007,inset 2px 2px 5px #fff9,0 0 14px var(--match-dot-color),0 0 34px color-mix(in srgb,var(--match-dot-color) 70%,transparent)}
 #matchReady{z-index:3}
 @media(prefers-reduced-motion:reduce){.match-animation i,.match-animation b,.match-animation .spark-particle{animation-duration:1ms!important}}
+
+/* Starlight matchmaking: slow organic motion, no opening flash */
+.match-sequence{background:radial-gradient(ellipse at 50% 48%,#080b10 0%,#020304 62%,#000 100%);backdrop-filter:none;transition:opacity 1.15s ease}
+.match-sequence.active{opacity:1}
+.match-sequence-inner{overflow:visible}
+.match-animation{width:min(94vw,560px);height:min(68vh,440px);gap:clamp(112px,24vw,190px);filter:none;isolation:isolate}
+.match-animation i:not(.spark-particle){width:17px;height:17px;flex:0 0 17px;border-radius:50%;opacity:0;background:radial-gradient(circle at 38% 34%,#fff 0%,color-mix(in srgb,var(--match-dot-color,#b9dfff) 88%,white) 15%,var(--match-dot-color,#b9dfff) 42%,color-mix(in srgb,var(--match-dot-color,#b9dfff) 42%,transparent) 68%,transparent 100%);box-shadow:0 0 7px 2px var(--match-dot-color,#b9dfff),0 0 22px 8px color-mix(in srgb,var(--match-dot-color,#b9dfff) 46%,transparent),0 0 54px 18px color-mix(in srgb,var(--match-dot-color,#b9dfff) 20%,transparent);filter:blur(.15px);will-change:transform,opacity,filter}
+.match-animation i:first-child{animation:starDotOne 23.7s cubic-bezier(.2,.7,.2,1) both}
+.match-animation i:nth-child(2){animation:starDotTwo 23.7s cubic-bezier(.2,.7,.2,1) both}
+.match-animation b{width:34px;height:34px;border-radius:50%;opacity:0;background:radial-gradient(circle at 36% 32%,#fffef3 0%,#fff3cf 7%,#ffe4a0 18%,#f4b65d 38%,#dc873e 54%,#8d4a2d 72%,transparent 100%);box-shadow:0 0 15px 5px #ffe2a077,0 0 44px 18px #f4a64d55,0 0 110px 48px #e58b3a22;filter:blur(.25px);animation:starCore 23.7s cubic-bezier(.2,.7,.2,1) both;will-change:transform,opacity,filter}
+.match-animation .spark-particle{position:absolute;left:50%;top:50%;width:var(--spark-size,2px);height:var(--spark-size,2px);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0%,var(--spark-color,#fff0b8) 38%,transparent 100%);box-shadow:0 0 5px 1px var(--spark-color,#fff0b8),0 0 15px 3px color-mix(in srgb,var(--spark-color,#fff0b8) 48%,transparent);opacity:0;transform:translate3d(0,0,0);animation:sparkFade var(--spark-life,3s) cubic-bezier(.18,.5,.28,1) 18s both}
+@keyframes starDotOne{
+0%{opacity:0;transform:translateX(-20px) scale(.05);filter:brightness(.7)}
+5%{opacity:1;transform:translateX(0) scale(1);filter:brightness(1)}
+12%,16%,20%,24%,28%,32%{opacity:1;transform:scale(1.48);filter:brightness(1.35)}
+14%,18%,22%,26%,30%,34%{opacity:.9;transform:scale(.84);filter:brightness(.95)}
+37%{transform:translateX(-5px) scale(1.02)}
+40%{transform:translateX(-12px) scale(1.08)}
+44%{transform:translateX(22px) scale(1.1)}
+48%{opacity:0;transform:translateX(70px) scale(.08);filter:brightness(1)}
+100%{opacity:0;transform:translateX(70px) scale(.08)}
+}
+@keyframes starDotTwo{
+0%,4%{opacity:0;transform:translateX(20px) scale(.05);filter:brightness(.7)}
+9%{opacity:1;transform:translateX(0) scale(1);filter:brightness(1)}
+14%,18%,22%,26%,30%,34%{opacity:1;transform:scale(1.48);filter:brightness(1.35)}
+16%,20%,24%,28%,32%,36%{opacity:.9;transform:scale(.84);filter:brightness(.95)}
+39%{transform:translateX(5px) scale(1.02)}
+42%{transform:translateX(12px) scale(1.08)}
+45%{transform:translateX(-22px) scale(1.1)}
+49%{opacity:0;transform:translateX(-70px) scale(.08);filter:brightness(1)}
+100%{opacity:0;transform:translateX(-70px) scale(.08)}
+}
+@keyframes starCore{
+0%,47%{opacity:0;transform:scale(.08);filter:brightness(.8)}
+51%{opacity:1;transform:scale(2);filter:brightness(1.25)}
+55%{opacity:1;transform:scale(2.25);filter:brightness(1.55)}
+58%{opacity:1;transform:scale(1.95);filter:brightness(1.15)}
+64%{opacity:1;transform:scale(17);filter:brightness(1.8)}
+68%{opacity:1;transform:scale(37);filter:brightness(2.2)}
+71%{opacity:1;transform:translate(1px,-1px) scale(38);filter:brightness(2.7)}
+73%{opacity:.85;transform:translate(-1px,1px) scale(39);filter:brightness(3)}
+76%,100%{opacity:0;transform:scale(42);filter:brightness(3.2)}
+}
+@keyframes sparkFade{
+0%{opacity:0;transform:translate3d(0,0,0) scale(.1)}
+9%{opacity:.98;transform:translate3d(calc(var(--spark-x)*.12),calc(var(--spark-y)*.12),0) scale(1.15)}
+32%{opacity:.82;transform:translate3d(calc(var(--spark-x)*.5),calc(var(--spark-y)*.5),0) scale(.95)}
+68%{opacity:.34;transform:translate3d(calc(var(--spark-x)*.82),calc(var(--spark-y)*.82),0) scale(.62)}
+100%{opacity:0;transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.12)}
+}
+.match-sequence.returning .match-animation i:first-child{animation:starReturnOne 5.8s cubic-bezier(.2,.7,.2,1) forwards!important}
+.match-sequence.returning .match-animation i:nth-child(2){animation:starReturnTwo 5.8s cubic-bezier(.2,.7,.2,1) forwards!important}
+.match-sequence.returning .match-animation b{animation:starReturnCore 5.8s cubic-bezier(.2,.7,.2,1) forwards!important}
+.match-sequence.returning .match-animation .spark-particle{animation:sparkGather 3.2s cubic-bezier(.16,.68,.2,1) var(--spark-return-delay,0s) forwards!important}
+.match-sequence.returning #matchSequenceText{opacity:0!important}
+@keyframes sparkGather{
+0%{opacity:0;transform:translate3d(var(--spark-x),var(--spark-y),0) scale(.12)}
+18%{opacity:.95;transform:translate3d(calc(var(--spark-x)*.82),calc(var(--spark-y)*.82),0) scale(.9)}
+70%{opacity:.88;transform:translate3d(calc(var(--spark-x)*.22),calc(var(--spark-y)*.22),0) scale(1.1)}
+100%{opacity:0;transform:translate3d(0,0,0) scale(.08)}
+}
+@keyframes starReturnCore{
+0%{opacity:0;transform:scale(42);filter:brightness(2.5)}
+16%{opacity:.9;transform:scale(28);filter:brightness(2)}
+45%{opacity:1;transform:scale(9);filter:brightness(1.6)}
+72%{opacity:1;transform:scale(2.1);filter:brightness(1.25)}
+88%{opacity:.9;transform:scale(.75);filter:brightness(1)}
+100%{opacity:0;transform:scale(.08)}
+}
+@keyframes starReturnOne{
+0%,68%{opacity:0;transform:translateX(0) scale(.08)}
+82%{opacity:1;transform:translateX(-28px) scale(1.15)}
+100%{opacity:1;transform:translateX(-78px) scale(1);filter:brightness(1.1)}
+}
+@keyframes starReturnTwo{
+0%,68%{opacity:0;transform:translateX(0) scale(.08)}
+82%{opacity:1;transform:translateX(28px) scale(1.15)}
+100%{opacity:1;transform:translateX(78px) scale(1);filter:brightness(1.1)}
+}
+#matchSequenceText{top:50%;left:50%;font-size:clamp(1.35rem,4vw,2.1rem);letter-spacing:.28em;color:#eaf1f5b8;text-shadow:0 0 10px #dcefff66,0 0 34px #9dcaff44;transition:opacity 1.1s ease}
+#matchReady{bottom:max(34px,env(safe-area-inset-bottom));opacity:0;animation:readyFade .9s ease 0s forwards}
+@keyframes readyFade{to{opacity:1}}
+.match-sequence.returning #matchReady{opacity:0}
+@media(prefers-reduced-motion:reduce){.match-animation i:not(.spark-particle),.match-animation b,.match-animation .spark-particle{animation-duration:1ms!important;animation-delay:0ms!important}}
 </style></head><body><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
@@ -610,15 +695,14 @@ async function connect(codeIn,creating){if(connectBusy)return;connectBusy=true;c
 let connectBusy=false,lastAutoCode="";
 async function roomAction(){const field=document.getElementById("room"),value=field.value.trim().toUpperCase();if(value){await connect(value,false)}else{await connect(code(),true)}}
 document.getElementById("roomAction").onclick=roomAction;
-let matchmakingChannel=null,searching=false,matchBusy=false,matchmakingFlow=false,matchAnimationTimer=null,matchReadyState=false;
+let matchmakingChannel=null,searching=false,matchBusy=false,matchmakingFlow=false,matchAnimationTimer=null,matchLabelTimer=null,matchReturnTimer=null,matchReadyState=false;
 const findMatchBtn=document.getElementById("findMatch"),matchSequence=document.getElementById("matchSequence"),matchReadyBtn=document.getElementById("matchReady"),matchSequenceText=document.getElementById("matchSequenceText");
 function stopSearching(){searching=false;if(matchmakingChannel){db.removeChannel(matchmakingChannel);matchmakingChannel=null}if(findMatchBtn)findMatchBtn.textContent="НАЙТИ СОПЕРНИКА"}
-function buildMatchSparkDust(){const host=matchSequence?.querySelector(".match-animation");if(!host||host.querySelector(".spark-particle"))return;const colors=["#fff8d8","#ffe4a0","#ffd078","#f8b65c","#e9d8bd"];for(let i=0;i<120;i++){const p=document.createElement("i");p.className="spark-particle";const a=i*2.399963,r=34+((i*37)%125),x=Math.cos(a)*r,y=Math.sin(a)*r*.72+35+(i%9)*5;p.style.setProperty("--spark-x",x.toFixed(1)+"px");p.style.setProperty("--spark-y",y.toFixed(1)+"px");p.style.setProperty("--spark-size",(1+(i%4)*.55).toFixed(1)+"px");p.style.setProperty("--spark-color",colors[i%colors.length]);p.style.setProperty("--spark-delay",((i%13)*.018)+"s");host.append(p)}}
-function setMatchDotColors(){const c1=roomState?.lineColors?.[1]||myLineSelect?.value||"#48a8ff",c2=roomState?.lineColors?.[2]||(seat===2?(myLineSelect?.value||"#ffd34f"):"#ffd34f");const dots=matchSequence?.querySelectorAll(".match-animation i");if(dots?.length===2){dots[0].style.setProperty("--match-dot-color",c1);dots[1].style.setProperty("--match-dot-color",c2)}}
-function closeMatchSequence(){matchSequence?.classList.remove("active","returning");matchReadyBtn.hidden=true;matchReadyState=false;clearTimeout(matchAnimationTimer);matchSequenceText?.classList.remove("ready-visible")}
-function showReadyStage(){if(!searching)return;matchReadyBtn.hidden=false;matchReadyState=true;matchSequenceText.textContent="Найден";matchSequenceText.classList.add("ready-visible");findMatchBtn.textContent="ОТМЕНИТЬ"}
-function playMatchReturn(){setMatchDotColors();matchSequence?.classList.add("active","returning");matchReadyBtn.hidden=true;matchSequenceText?.classList.remove("ready-visible");clearTimeout(matchAnimationTimer);matchAnimationTimer=setTimeout(()=>{closeMatchSequence();showPlayerIntro()},5600)}
-function matchFound(){stopSearching();matchmakingFlow=false;const led=document.getElementById("headerConnectionLed");if(led){led.classList.add("found");setTimeout(()=>led.classList.remove("found"),2200)}playMatchReturn()}
+function buildMatchSparkDust(){const host=matchSequence?.querySelector(".match-animation");if(!host)return;host.querySelectorAll(".spark-particle").forEach(p=>p.remove());const colors=["#fff9e8","#ffe8b7","#ffd98c","#cdeaff","#b8d8ff","#f7d8ff","#fff"];const frag=document.createDocumentFragment();for(let i=0;i<1400;i++){const p=document.createElement("i");p.className="spark-particle";const a=i*2.399963+Math.random()*.22,r=.08+Math.sqrt(Math.random())*.92,x=Math.cos(a)*r*78,y=Math.sin(a)*r*66;p.style.setProperty("--spark-x",x.toFixed(2)+"vw");p.style.setProperty("--spark-y",y.toFixed(2)+"vh");p.style.setProperty("--spark-size",(0.8+Math.random()*1.7).toFixed(2)+"px");p.style.setProperty("--spark-color",colors[i%colors.length]);p.style.setProperty("--spark-life",(0.55+Math.random()*4.45).toFixed(2)+"s");p.style.setProperty("--spark-return-delay",(Math.random()*.55).toFixed(2)+"s");frag.append(p)}host.append(frag)}
+function setMatchDotColors(){const c1=roomState?.lineColors?.[1]||myLineSelect?.value||"#48a8ff",c2=roomState?.lineColors?.[2]||(seat===2?(myLineSelect?.value||"#ffd34f"):"#ffd34f");const dots=matchSequence?.querySelectorAll(".match-animation i:not(.spark-particle)");if(dots?.length===2){dots[0].style.setProperty("--match-dot-color",c1);dots[1].style.setProperty("--match-dot-color",c2)}}
+function closeMatchSequence(){matchSequence?.classList.remove("active","returning");matchReadyBtn.hidden=true;matchReadyState=false;clearTimeout(matchAnimationTimer);clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);matchSequenceText?.classList.remove("ready-visible")}
+function showReadyStage(){if(!searching)return;matchSequenceText?.classList.remove("ready-visible");matchReadyBtn.hidden=false;matchReadyState=true;findMatchBtn.textContent="ОТМЕНИТЬ"}
+function matchFound(){closeMatchSequence();stopSearching();matchmakingFlow=false;const led=document.getElementById("headerConnectionLed");if(led){led.classList.add("found");setTimeout(()=>led.classList.remove("found"),2200)}clearTimeout(showPlayerIntro.timer);setTimeout(showPlayerIntro,10000)}
 async function beginPresenceSearch(){if(!searching||!matchReadyState)return;closeMatchSequence();findMatchBtn.textContent="ОТМЕНИТЬ";matchmakingFlow=true;
  matchmakingChannel=db.channel("tochki-public-matchmaking",{config:{presence:{key:playerId}}});
  matchmakingChannel.on("broadcast",{event:"match-offer"},async({payload})=>{if(!searching||payload?.target!==playerId||matchBusy)return;matchBusy=true;const targetCode=payload.code;await connect(targetCode,false);if(seat===2&&roomState){await matchmakingChannel.send({type:"broadcast",event:"match-ready",payload:{code:targetCode}});matchFound()}else{matchBusy=false;matchmakingFlow=false;say("Не удалось присоединиться к найденной комнате")}});
@@ -626,7 +710,7 @@ async function beginPresenceSearch(){if(!searching||!matchReadyState)return;clos
  matchmakingChannel.on("presence",{event:"sync"},async()=>{if(!searching||matchBusy)return;const peers=Object.values(matchmakingChannel.presenceState()).flat().filter(p=>p.playerId&&p.playerId!==playerId&&p.waiting);if(!peers.length)return;const peer=peers.sort((a,b)=>a.playerId.localeCompare(b.playerId))[0];if(playerId.localeCompare(peer.playerId)<0){matchBusy=true;const room=code();await connect(room,true);if(seat===1&&roomState){await matchmakingChannel.send({type:"broadcast",event:"match-offer",payload:{target:peer.playerId,code:room}});say("Комната найдена · ждём подтверждения соперника")}else{matchBusy=false;matchmakingFlow=false;say("Не удалось создать комнату для поиска")}}});
  matchmakingChannel.subscribe(async status=>{if(status==="SUBSCRIBED"&&searching){await matchmakingChannel.track({playerId,waiting:true})}});
 }
-function startSearching(){if(searching){stopSearching();matchmakingFlow=false;closeMatchSequence();say("Поиск отменён");return}if(roomCode&&seat){say("Вы уже подключены к комнате");return}searching=true;matchBusy=false;matchmakingFlow=true;findMatchBtn.textContent="ОТМЕНИТЬ";matchSequence?.classList.remove("returning");matchSequence?.classList.add("active");matchReadyBtn.hidden=true;matchSequenceText.textContent="";matchSequenceText.classList.remove("ready-visible");buildMatchSparkDust();setMatchDotColors();const anim=matchSequence?.querySelector(".match-animation");if(anim){anim.querySelectorAll("i:not(.spark-particle),b").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""})}say("Подготовка к поиску соперника…");clearTimeout(matchAnimationTimer);matchAnimationTimer=setTimeout(showReadyStage,12200)}
+function startSearching(){if(searching){stopSearching();matchmakingFlow=false;closeMatchSequence();say("Поиск отменён");return}if(roomCode&&seat){say("Вы уже подключены к комнате");return}searching=true;matchBusy=false;matchmakingFlow=true;findMatchBtn.textContent="ОТМЕНИТЬ";matchSequence?.classList.remove("returning");matchSequence?.classList.add("active");matchReadyBtn.hidden=true;matchSequenceText.textContent="Найден";matchSequenceText.classList.remove("ready-visible");buildMatchSparkDust();setMatchDotColors();const anim=matchSequence?.querySelector(".match-animation");if(anim){anim.querySelectorAll("i:not(.spark-particle),b").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});anim.querySelectorAll(".spark-particle").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""})}say("Подготовка к поиску соперника…");clearTimeout(matchAnimationTimer);clearTimeout(matchLabelTimer);clearTimeout(matchReturnTimer);matchLabelTimer=setTimeout(()=>matchSequenceText?.classList.add("ready-visible"),22500);matchReturnTimer=setTimeout(()=>{matchSequence?.classList.add("returning");matchSequenceText?.classList.remove("ready-visible")},23700);matchAnimationTimer=setTimeout(showReadyStage,29500)}
 matchReadyBtn?.addEventListener("click",beginPresenceSearch);
 findMatchBtn?.addEventListener("click",startSearching);
 const roomField=document.getElementById("room");roomField.addEventListener("input",()=>{const v=roomField.value.replace(/[^a-z0-9]/gi,"").toUpperCase().slice(0,4);roomField.value=v;if(v.length===4&&v!==lastAutoCode&&!connectBusy){lastAutoCode=v;connect(v,false)}});
